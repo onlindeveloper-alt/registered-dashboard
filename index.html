@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>QuikBooking · Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --rani: #e91e63;
+            --rani-dark: #b7154b;
+            --rani-light: #ffd9e6;
+            --rani-soft: #fff0f5;
+            --coral: #ff6f61;
+            --peach: #ffb4a2;
+            --gold: #ffc857;
+            --teal: #2ec4b6;
+            --sky: #4cc9f0;
+            --green: #10b981;
+            --dark: #2d1b2e;
+            --gray: #7a6a7e;
+            --light-gray: #faf5f8;
+            --card-bg: #ffffff;
+            --border: #f3e7ef;
+            --shadow-sm: 0 4px 12px rgba(233,30,99,0.05);
+            --shadow-md: 0 12px 28px rgba(233,30,99,0.10);
+            --radius: 22px;
+            --radius-sm: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #fdf8fb;
+            color: var(--dark);
+            line-height: 1.4;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ========== MOBILE HEADER ========== */
+        .mobile-header {
+            background: white;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 10px; }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--rani), #ff5c8a);
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 14px -4px rgba(233,30,99,0.5);
+        }
+
+        .logo-icon i { font-size: 20px; color: white; }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: -0.02em;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .logo-text span { color: var(--rani); }
+
+        .header-actions { display: flex; gap: 10px; align-items: center; }
+
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--rani-soft);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--rani);
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.15s;
+            position: relative;
+        }
+
+        .icon-btn:hover { background: var(--rani-light); }
+
+        .icon-btn .badge {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            width: 9px;
+            height: 9px;
+            background: var(--coral);
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .admin-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--rani), #ff8fab);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px -2px rgba(233,30,99,0.5);
+        }
+
+        /* ========== SIDEBAR (desktop) ========== */
+        .sidebar { display: none; }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            flex: 1;
+            padding: 18px 16px 100px;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* ========== PAGE SECTIONS ========== */
+        .page-section { display: none; }
+
+        .page-section.active {
+            display: block;
+            animation: fadeSlide 0.3s ease;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* welcome row */
+        .welcome-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .welcome-row h1 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.02em;
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .welcome-row h1 i { color: var(--rani); font-size: 1.2rem; }
+
+        .welcome-row p { font-size: 0.85rem; color: var(--gray); }
+
+        .date-badge {
+            background: white;
+            padding: 8px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--rani);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            border: 1px solid var(--border);
+        }
+
+        .date-badge i { font-size: 13px; }
+
+        /* ========== STATS CARDS ========== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 16px 14px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            border-radius: 3px 3px 0 0;
+        }
+
+        .stat-card.card-rani::after { background: linear-gradient(90deg, var(--rani), #ff8fab); }
+        .stat-card.card-coral::after { background: linear-gradient(90deg, var(--coral), #ffb4a2); }
+        .stat-card.card-teal::after { background: linear-gradient(90deg, var(--teal), #8ce3da); }
+        .stat-card.card-gold::after { background: linear-gradient(90deg, var(--gold), #ffdd99); }
+
+        .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+        .stat-card .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .stat-icon.rani { background: var(--rani-soft); color: var(--rani); }
+        .stat-icon.coral { background: #fff0ee; color: var(--coral); }
+        .stat-icon.teal { background: #e6faf8; color: var(--teal); }
+        .stat-icon.gold { background: #fff8e8; color: #c9971e; }
+
+        .stat-card .stat-label {
+            font-size: 0.7rem;
+            color: var(--gray);
+            font-weight: 600;
+            margin-bottom: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .stat-card .stat-value {
+            font-size: 1.45rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.02em;
+            margin-bottom: 5px;
+        }
+
+        .stat-trend {
+            font-size: 0.72rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stat-trend.up { color: var(--green); }
+        .stat-trend.down { color: var(--coral); }
+
+        /* ========== CHART CARD ========== */
+        .chart-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 18px 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            margin-bottom: 22px;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .chart-header h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.01em;
+        }
+
+        .chart-header .chart-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--rani);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 6px;
+            height: 130px;
+            padding-top: 8px;
+        }
+
+        .bar-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+        }
+
+        .bar {
+            width: 100%;
+            max-width: 30px;
+            background: linear-gradient(180deg, var(--rani), #ff8fab);
+            border-radius: 8px 8px 4px 4px;
+            transition: all 0.25s;
+            min-height: 8px;
+        }
+
+        .bar-item:hover .bar {
+            background: linear-gradient(180deg, var(--rani-dark), var(--rani));
+            transform: scaleY(1.04);
+            transform-origin: bottom;
+        }
+
+        .bar-item .bar-label {
+            font-size: 0.65rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* ========== FILTER TABS ========== */
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 16px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .filter-tabs::-webkit-scrollbar { display: none; }
+
+        .filter-tab {
+            padding: 9px 16px;
+            border-radius: 40px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: white;
+            color: var(--gray);
+            border: 1px solid var(--border);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-tab i { font-size: 12px; }
+
+        .filter-tab.active {
+            background: var(--rani);
+            color: white;
+            border-color: var(--rani);
+            box-shadow: 0 6px 14px -6px var(--rani);
+        }
+
+        .filter-tab .count {
+            background: rgba(0,0,0,0.06);
+            padding: 2px 7px;
+            border-radius: 20px;
+            font-size: 0.68rem;
+            font-weight: 700;
+        }
+
+        .filter-tab.active .count { background: rgba(255,255,255,0.3); }
+
+        /* ========== SECTION HEADER ========== */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .section-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.01em;
+        }
+
+        .section-header a {
+            font-size: 0.8rem;
+            color: var(--rani);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* ========== BOOKING LIST ========== */
+        .booking-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .booking-item {
+            background: white;
+            border-radius: var(--radius-sm);
+            padding: 14px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            transition: 0.2s;
+        }
+
+        .booking-item:hover { box-shadow: var(--shadow-md); border-color: var(--rani-light); }
+
+        .booking-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .booking-avatar.rani { background: var(--rani-soft); color: var(--rani); }
+        .booking-avatar.teal { background: #e6faf8; color: var(--teal); }
+        .booking-avatar.gold { background: #fff8e8; color: #c9971e; }
+        .booking-avatar.sky { background: #e8f7fe; color: #1899d6; }
+
+        .booking-details { flex: 1; min-width: 0; }
+
+        .booking-details h4 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .booking-details p {
+            font-size: 0.72rem;
+            color: var(--gray);
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .booking-meta-row {
+            display: flex;
+            gap: 10px;
+            font-size: 0.68rem;
+            color: var(--gray);
+            flex-wrap: wrap;
+        }
+
+        .booking-meta-row span { display: flex; align-items: center; gap: 3px; }
+        .booking-meta-row i { font-size: 10px; color: var(--rani); }
+
+        .booking-status {
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+
+        .status-pending { background: #fff4e5; color: #b45309; }
+        .status-confirmed { background: #e6faf3; color: #047857; }
+        .status-completed { background: #e8f0fe; color: #1e40af; }
+        .status-cancelled { background: #ffebee; color: #b91c1c; }
+        .status-active { background: #e6faf3; color: #047857; }
+        .status-inactive { background: #ffebee; color: #b91c1c; }
+
+        .booking-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            align-items: flex-end;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.15s;
+            font-size: 12px;
+        }
+
+        .action-btn:hover { background: var(--rani-soft); color: var(--rani); border-color: var(--rani); }
+        .action-btn.approve:hover { background: #e6faf3; color: var(--green); border-color: var(--green); }
+        .action-btn.reject:hover { background: #ffebee; color: var(--coral); border-color: var(--coral); }
+
+        /* ========== QUICK ACTIONS ========== */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 9px;
+            margin-bottom: 22px;
+        }
+
+        .quick-action {
+            background: white;
+            border-radius: var(--radius-sm);
+            padding: 14px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .quick-action:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--rani-light); }
+
+        .quick-action i {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        .quick-action span {
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--dark);
+            line-height: 1.2;
+        }
+
+        /* ========== VENDOR ROW ========== */
+        .vendor-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .vendor-row:last-child { border-bottom: none; }
+
+        .rank-badge {
+            width: 26px;
+            height: 26px;
+            border-radius: 9px;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--gray);
+            flex-shrink: 0;
+        }
+
+        .rank-badge.gold { background: #fff8e1; color: #b45309; }
+        .rank-badge.silver { background: #f1f5f9; color: #475569; }
+        .rank-badge.bronze { background: #fef2e8; color: #9a3412; }
+
+        .vendor-avatar-sm {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .vendor-info-sm { flex: 1; min-width: 0; }
+
+        .vendor-info-sm h5 {
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 1px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .vendor-info-sm p { font-size: 0.68rem; color: var(--gray); }
+
+        .vendor-revenue {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--rani);
+            font-family: 'Poppins', sans-serif;
+            white-space: nowrap;
+        }
+
+        /* ========== MINI STAT ========== */
+        .mini-stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .mini-stat {
+            background: white;
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mini-stat .ms-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .mini-stat .ms-info h5 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .mini-stat .ms-info p { font-size: 0.7rem; color: var(--gray); font-weight: 500; }
+
+        /* ========== PROGRESS ========== */
+        .progress-row { margin-bottom: 16px; }
+
+        .progress-row .pr-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: var(--rani-soft);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--rani), #ff8fab);
+            transition: width 0.6s ease;
+        }
+
+        /* ========== SETTINGS ========== */
+        .settings-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            margin-bottom: 16px;
+        }
+
+        .settings-card h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .settings-card h4 i { color: var(--rani); }
+
+        .form-group { margin-bottom: 14px; }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: var(--dark);
+            background: var(--light-gray);
+            transition: 0.15s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--rani);
+            background: white;
+            box-shadow: 0 0 0 3px var(--rani-soft);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--rani), #ff5c8a);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 16px -6px var(--rani);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 20px -6px var(--rani); }
+
+        /* toggle switch */
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .toggle-row:last-child { border-bottom: none; }
+
+        .toggle-row span { font-size: 0.82rem; font-weight: 500; }
+
+        .switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            background: #ddd;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+
+        .switch.on { background: var(--rani); }
+
+        .switch::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        .switch.on::after { left: 23px; }
+
+        /* ========== BOTTOM NAV ========== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 8px 6px 14px;
+            box-shadow: 0 -8px 25px rgba(233,30,99,0.06);
+            border-top: 1px solid var(--border);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            font-size: 0.62rem;
+            color: #9b8a9f;
+            font-weight: 500;
+            padding: 5px 12px;
+            border-radius: 36px;
+            cursor: pointer;
+            transition: 0.15s;
+            background: transparent;
+            border: none;
+        }
+
+        .nav-item i { font-size: 18px; }
+
+        .nav-item.active {
+            color: var(--rani);
+            background: var(--rani-soft);
+            font-weight: 600;
+        }
+
+        /* ========== TOAST ========== */
+        .toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--dark);
+            color: white;
+            padding: 11px 20px;
+            border-radius: 40px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+        }
+
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+        .toast i { color: #6dffb0; font-size: 14px; }
+
+        /* ========== DESKTOP ========== */
+        @media (min-width: 900px) {
+            body { flex-direction: row; }
+
+            .sidebar {
+                display: flex;
+                flex-direction: column;
+                width: 250px;
+                background: white;
+                border-right: 1px solid var(--border);
+                padding: 24px 16px;
+                position: fixed;
+                top: 0; bottom: 0; left: 0;
+                z-index: 300;
+                box-shadow: 2px 0 20px rgba(233,30,99,0.04);
+            }
+
+            .sidebar .logo-area { margin-bottom: 36px; padding-left: 8px; }
+
+            .sidebar-nav {
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+                flex: 1;
+            }
+
+            .sidebar-link {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 11px 14px;
+                border-radius: 13px;
+                color: var(--gray);
+                font-size: 0.88rem;
+                font-weight: 500;
+                cursor: pointer;
+                transition: 0.15s;
+                border: none;
+                background: transparent;
+                text-align: left;
+                width: 100%;
+                position: relative;
+            }
+
+            .sidebar-link i { width: 20px; font-size: 15px; }
+            .sidebar-link:hover { background: var(--rani-soft); color: var(--rani); }
+
+            .sidebar-link.active {
+                background: var(--rani-soft);
+                color: var(--rani);
+                font-weight: 600;
+            }
+
+            .sidebar-link.active::before {
+                content: '';
+                position: absolute;
+                left: -16px;
+                top: 50%;
+                transform: translateY(-50%);
+                height: 24px;
+                width: 4px;
+                background: var(--rani);
+                border-radius: 0 4px 4px 0;
+            }
+
+            .sidebar-footer {
+                margin-top: auto;
+                padding-top: 16px;
+                border-top: 1px solid var(--border);
+            }
+
+            .sidebar-footer .admin-avatar {
+                width: 100%;
+                border-radius: 13px;
+                padding: 12px;
+                justify-content: flex-start;
+                gap: 10px;
+                font-size: 0.82rem;
+                border: 1px solid var(--rani-light);
+                background: var(--rani-soft);
+                color: var(--rani);
+                font-weight: 600;
+            }
+
+            .mobile-header { display: none; }
+
+            .main-content {
+                margin-left: 250px;
+                max-width: 1200px;
+                padding: 30px 34px 50px;
+            }
+
+            .bottom-nav { display: none; }
+
+            .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+            .dashboard-grid {
+                display: grid;
+                grid-template-columns: 1.4fr 1fr;
+                gap: 22px;
+                align-items: start;
+            }
+
+            .chart-card { margin-bottom: 0; }
+            .welcome-row h1 { font-size: 1.9rem; }
+            .quick-actions { gap: 12px; }
+            .mini-stat-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        @media (min-width: 1200px) {
+            .main-content { padding: 34px 44px 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== DESKTOP SIDEBAR ========== -->
+    <aside class="sidebar">
+        <div class="logo-area">
+            <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+            <div class="logo-text">quik<span>booking</span></div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="sidebar-link active" data-page="dashboard"><i class="fas fa-th-large"></i> Dashboard</button>
+            <button class="sidebar-link" data-page="bookings"><i class="fas fa-calendar-check"></i> Bookings</button>
+            <button class="sidebar-link" data-page="vendors"><i class="fas fa-store"></i> Vendors</button>
+            <button class="sidebar-link" data-page="customers"><i class="fas fa-users"></i> Customers</button>
+            <button class="sidebar-link" data-page="payments"><i class="fas fa-credit-card"></i> Payments</button>
+            <button class="sidebar-link" data-page="analytics"><i class="fas fa-chart-line"></i> Analytics</button>
+            <button class="sidebar-link" data-page="settings"><i class="fas fa-cog"></i> Settings</button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="admin-avatar"><i class="fas fa-user-shield"></i> Admin Panel</div>
+        </div>
+    </aside>
+
+    <!-- ========== MOBILE HEADER ========== -->
+    <header class="mobile-header">
+        <div class="logo-area">
+            <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+            <div class="logo-text">quik<span>booking</span></div>
+        </div>
+        <div class="header-actions">
+            <button class="icon-btn" id="notifBtn">
+                <i class="fas fa-bell"></i>
+                <span class="badge"></span>
+            </button>
+            <div class="admin-avatar">AD</div>
+        </div>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content">
+
+        <!-- ==================== DASHBOARD ==================== -->
+        <section class="page-section active" id="page-dashboard">
+            <div class="welcome-row">
+                <div>
+                    <h1>Dashboard <i class="fas fa-sparkles"></i></h1>
+                    <p>Welcome back, Admin <i class="fas fa-hand-peace" style="color:var(--gold);"></i></p>
+                </div>
+                <div class="date-badge">
+                    <i class="fas fa-calendar-day"></i>
+                    <span id="currentDate">Nov 28, 2026</span>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card card-rani">
+                    <div class="stat-icon rani"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-label">Total Bookings</div>
+                    <div class="stat-value">1,284</div>
+                    <div class="stat-trend up"><i class="fas fa-arrow-trend-up"></i> +12.5%</div>
+                </div>
+                <div class="stat-card card-coral">
+                    <div class="stat-icon coral"><i class="fas fa-indian-rupee-sign"></i></div>
+                    <div class="stat-label">Revenue</div>
+                    <div class="stat-value">₹8.4L</div>
+                    <div class="stat-trend up"><i class="fas fa-arrow-trend-up"></i> +8.2%</div>
+                </div>
+                <div class="stat-card card-teal">
+                    <div class="stat-icon teal"><i class="fas fa-store"></i></div>
+                    <div class="stat-label">Active Vendors</div>
+                    <div class="stat-value">326</div>
+                    <div class="stat-trend up"><i class="fas fa-arrow-trend-up"></i> +4.1%</div>
+                </div>
+                <div class="stat-card card-gold">
+                    <div class="stat-icon gold"><i class="fas fa-clock"></i></div>
+                    <div class="stat-label">Pending</div>
+                    <div class="stat-value">18</div>
+                    <div class="stat-trend down"><i class="fas fa-arrow-trend-down"></i> -2.4%</div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Revenue overview</h3>
+                            <span class="chart-value" id="chartTotal">₹84,250</span>
+                        </div>
+                        <div class="chart-bars" id="chartBars">
+                            <div class="bar-item" data-value="42000" data-label="Mon"><div class="bar" style="height: 45%;"></div><span class="bar-label">Mon</span></div>
+                            <div class="bar-item" data-value="58000" data-label="Tue"><div class="bar" style="height: 62%;"></div><span class="bar-label">Tue</span></div>
+                            <div class="bar-item" data-value="48000" data-label="Wed"><div class="bar" style="height: 51%;"></div><span class="bar-label">Wed</span></div>
+                            <div class="bar-item" data-value="72000" data-label="Thu"><div class="bar" style="height: 77%;"></div><span class="bar-label">Thu</span></div>
+                            <div class="bar-item" data-value="65000" data-label="Fri"><div class="bar" style="height: 70%;"></div><span class="bar-label">Fri</span></div>
+                            <div class="bar-item" data-value="84000" data-label="Sat"><div class="bar" style="height: 90%;"></div><span class="bar-label">Sat</span></div>
+                            <div class="bar-item" data-value="55000" data-label="Sun"><div class="bar" style="height: 59%;"></div><span class="bar-label">Sun</span></div>
+                        </div>
+                    </div>
+
+                    <div class="section-header" style="margin-top: 22px;">
+                        <h3>Quick actions</h3>
+                    </div>
+                    <div class="quick-actions">
+                        <div class="quick-action" data-action="add-vendor">
+                            <i class="fas fa-plus-circle" style="background: var(--rani-soft); color: var(--rani);"></i>
+                            <span>Add Vendor</span>
+                        </div>
+                        <div class="quick-action" data-action="new-booking">
+                            <i class="fas fa-calendar-plus" style="background: #e6faf3; color: #0f9d58;"></i>
+                            <span>New Booking</span>
+                        </div>
+                        <div class="quick-action" data-action="payouts">
+                            <i class="fas fa-money-bill-wave" style="background: #fff8e8; color: #c9971e;"></i>
+                            <span>Payouts</span>
+                        </div>
+                        <div class="quick-action" data-action="reports">
+                            <i class="fas fa-file-invoice" style="background: #e8f7fe; color: #1899d6;"></i>
+                            <span>Reports</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="all">All <span class="count">24</span></button>
+                        <button class="filter-tab" data-filter="pending">Pending <span class="count">8</span></button>
+                        <button class="filter-tab" data-filter="confirmed">Confirmed <span class="count">12</span></button>
+                        <button class="filter-tab" data-filter="completed">Completed <span class="count">4</span></button>
+                    </div>
+
+                    <div class="section-header">
+                        <h3>Recent bookings</h3>
+                        <a href="#" class="view-all" data-target="bookings">View all</a>
+                    </div>
+
+                    <div class="booking-list">
+                        <div class="booking-item" data-status="pending">
+                            <div class="booking-avatar rani"><i class="fas fa-ring"></i></div>
+                            <div class="booking-details">
+                                <h4>The Royal Palms</h4>
+                                <p>Wedding · 120 guests</p>
+                                <div class="booking-meta-row">
+                                    <span><i class="fas fa-user"></i> Ananya S.</span>
+                                    <span><i class="fas fa-calendar"></i> Dec 15</span>
+                                </div>
+                            </div>
+                            <div class="booking-actions">
+                                <span class="booking-status status-pending">Pending</span>
+                                <div style="display:flex; gap:4px;">
+                                    <button class="action-btn approve"><i class="fas fa-check"></i></button>
+                                    <button class="action-btn reject"><i class="fas fa-xmark"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="booking-item" data-status="confirmed">
+                            <div class="booking-avatar teal"><i class="fas fa-camera"></i></div>
+                            <div class="booking-details">
+                                <h4>StoryWeaver Studio</h4>
+                                <p>Photography · Full day</p>
+                                <div class="booking-meta-row">
+                                    <span><i class="fas fa-user"></i> Rohan M.</span>
+                                    <span><i class="fas fa-calendar"></i> Dec 12</span>
+                                </div>
+                            </div>
+                            <div class="booking-actions">
+                                <span class="booking-status status-confirmed">Confirmed</span>
+                                <div style="display:flex; gap:4px;">
+                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="booking-item" data-status="pending">
+                            <div class="booking-avatar gold"><i class="fas fa-magic"></i></div>
+                            <div class="booking-details">
+                                <h4>Glow by Aria</h4>
+                                <p>Makeup · Bridal session</p>
+                                <div class="booking-meta-row">
+                                    <span><i class="fas fa-user"></i> Priya K.</span>
+                                    <span><i class="fas fa-calendar"></i> Dec 10</span>
+                                </div>
+                            </div>
+                            <div class="booking-actions">
+                                <span class="booking-status status-pending">Pending</span>
+                                <div style="display:flex; gap:4px;">
+                                    <button class="action-btn approve"><i class="fas fa-check"></i></button>
+                                    <button class="action-btn reject"><i class="fas fa-xmark"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="booking-item" data-status="completed">
+                            <div class="booking-avatar sky"><i class="fas fa-map-pin"></i></div>
+                            <div class="booking-details">
+                                <h4>Lakeside Garden</h4>
+                                <p>Venue · 200 guests</p>
+                                <div class="booking-meta-row">
+                                    <span><i class="fas fa-user"></i> Vikram T.</span>
+                                    <span><i class="fas fa-calendar"></i> Dec 5</span>
+                                </div>
+                            </div>
+                            <div class="booking-actions">
+                                <span class="booking-status status-completed">Completed</span>
+                                <div style="display:flex; gap:4px;">
+                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-header" style="margin-top: 22px;">
+                        <h3>Top vendors</h3>
+                        <a href="#" class="view-all" data-target="vendors">View all</a>
+                    </div>
+                    <div class="chart-card" style="padding: 4px 16px;">
+                        <div class="vendor-row">
+                            <div class="rank-badge gold">1</div>
+                            <div class="vendor-avatar-sm" style="background: var(--rani-soft); color: var(--rani);"><i class="fas fa-glass-cheers"></i></div>
+                            <div class="vendor-info-sm">
+                                <h5>The Royal Palms</h5>
+                                <p>42 bookings · 4.9 <i class="fas fa-star" style="font-size:9px;color:var(--gold);"></i></p>
+                            </div>
+                            <div class="vendor-revenue">₹2.4L</div>
+                        </div>
+                        <div class="vendor-row">
+                            <div class="rank-badge silver">2</div>
+                            <div class="vendor-avatar-sm" style="background: #e6faf8; color: var(--teal);"><i class="fas fa-camera-retro"></i></div>
+                            <div class="vendor-info-sm">
+                                <h5>StoryWeaver Studio</h5>
+                                <p>36 bookings · 5.0 <i class="fas fa-star" style="font-size:9px;color:var(--gold);"></i></p>
+                            </div>
+                            <div class="vendor-revenue">₹1.8L</div>
+                        </div>
+                        <div class="vendor-row">
+                            <div class="rank-badge bronze">3</div>
+                            <div class="vendor-avatar-sm" style="background: #fff8e8; color: #c9971e;"><i class="fas fa-magic"></i></div>
+                            <div class="vendor-info-sm">
+                                <h5>Glow by Aria</h5>
+                                <p>28 bookings · 4.8 <i class="fas fa-star" style="font-size:9px;color:var(--gold);"></i></p>
+                            </div>
+                            <div class="vendor-revenue">₹1.1L</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BOOKINGS ==================== -->
+        <section class="page-section" id="page-bookings">
+            <div class="welcome-row">
+                <div>
+                    <h1><i class="fas fa-calendar-check"></i> Bookings</h1>
+                    <p>Manage all customer bookings</p>
+                </div>
+                <button class="btn-primary" id="newBookingBtn"><i class="fas fa-plus"></i> New Booking</button>
+            </div>
+
+            <div class="filter-tabs" id="bookingsFilter">
+                <button class="filter-tab active" data-filter="all"><i class="fas fa-layer-group"></i> All <span class="count">24</span></button>
+                <button class="filter-tab" data-filter="pending"><i class="fas fa-hourglass-half"></i> Pending <span class="count">8</span></button>
+                <button class="filter-tab" data-filter="confirmed"><i class="fas fa-circle-check"></i> Confirmed <span class="count">12</span></button>
+                <button class="filter-tab" data-filter="completed"><i class="fas fa-flag-checkered"></i> Completed <span class="count">4</span></button>
+            </div>
+
+            <div class="booking-list" id="fullBookingList">
+                <div class="booking-item" data-status="pending">
+                    <div class="booking-avatar rani"><i class="fas fa-ring"></i></div>
+                    <div class="booking-details">
+                        <h4>The Royal Palms</h4>
+                        <p>Wedding · 120 guests · #QB1024</p>
+                        <div class="booking-meta-row">
+                            <span><i class="fas fa-user"></i> Ananya Sharma</span>
+                            <span><i class="fas fa-calendar"></i> Dec 15, 2026</span>
+                        </div>
+                    </div>
+                    <div class="booking-actions">
+                        <span class="booking-status status-pending">Pending</span>
+                        <div style="display:flex; gap:4px;">
+                            <button class="action-btn approve"><i class="fas fa-check"></i></button>
+                            <button class="action-btn reject"><i class="fas fa-xmark"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-item" data-status="pending">
+                    <div class="booking-avatar gold"><i class="fas fa-magic"></i></div>
+                    <div class="booking-details">
+                        <h4>Glow by Aria</h4>
+                        <p>Makeup · Bridal session · #QB1023</p>
+                        <div class="booking-meta-row">
+                            <span><i class="fas fa-user"></i> Priya Kapoor</span>
+                            <span><i class="fas fa-calendar"></i> Dec 10, 2026</span>
+                        </div>
+                    </div>
+                    <div class="booking-actions">
+                        <span class="booking-status status-pending">Pending</span>
+                        <div style="display:flex; gap:4px;">
+                            <button class="action-btn approve"><i class="fas fa-check"></i></button>
+                            <button class="action-btn reject"><i class="fas fa-xmark"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-item" data-status="confirmed">
+                    <div class="booking-avatar teal"><i class="fas fa-camera"></i></div>
+                    <div class="booking-details">
+                        <h4>StoryWeaver Studio</h4>
+                        <p>Photography · Full day · #QB1022</p>
+                        <div class="booking-meta-row">
+                            <span><i class="fas fa-user"></i> Rohan Mehta</span>
+                            <span><i class="fas fa-calendar"></i> Dec 12, 2026</span>
+                        </div>
+                    </div>
+                    <div class="booking-actions">
+                        <span class="booking-status status-confirmed">Confirmed</span>
+                        <div style="display:flex; gap:4px;">
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-item" data-status="confirmed">
+                    <div class="booking-avatar sky"><i class="fas fa-map-pin"></i></div>
+                    <div class="booking-details">
+                        <h4>Lakeside Garden</h4>
+                        <p>Venue · 200 guests · #QB1021</p>
+                        <div class="booking-meta-row">
+                            <span><i class="fas fa-user"></i> Vikram Thakur</span>
+                            <span><i class="fas fa-calendar"></i> Dec 8, 2026</span>
+                        </div>
+                    </div>
+                    <div class="booking-actions">
+                        <span class="booking-status status-confirmed">Confirmed</span>
+                        <div style="display:flex; gap:4px;">
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-item" data-status="completed">
+                    <div class="booking-avatar rani"><i class="fas fa-glass-cheers"></i></div>
+                    <div class="booking-details">
+                        <h4>Sunset Banquet</h4>
+                        <p>Reception · 90 guests · #QB1020</p>
+                        <div class="booking-meta-row">
+                            <span><i class="fas fa-user"></i> Neha Verma</span>
+                            <span><i class="fas fa-calendar"></i> Dec 5, 2026</span>
+                        </div>
+                    </div>
+                    <div class="booking-actions">
+                        <span class="booking-status status-completed">Completed</span>
+                        <div style="display:flex; gap:4px;">
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-item" data-status="cancelled">
+                    <div class="booking-avatar gold"><i class="fas fa-circle-xmark"></i></div>
+                    <div class="booking-details">
+                        <h4>Garden View Resort</h4>
+                        <p>Venue · 150 guests · #QB1019</p>
+                        <div class="booking-meta-row">
+                            <span><i class="fas fa-user"></i> Arjun Nair</span>
+                            <span><i class="fas fa-calendar"></i> Dec 3, 2026</span>
+                        </div>
+                    </div>
+                    <div class="booking-actions">
+                        <span class="booking-status status-cancelled">Cancelled</span>
+                        <div style="display:flex; gap:4px;">
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VENDORS ==================== -->
+        <section class="page-section" id="page-vendors">
+            <div class="welcome-row">
+                <div>
+                    <h1><i class="fas fa-store"></i> Vendors</h1>
+                    <p>Manage all registered vendors</p>
+                </div>
+                <button class="btn-primary" id="addVendorBtn"><i class="fas fa-plus"></i> Add Vendor</button>
+            </div>
+
+            <div class="filter-tabs" id="vendorsFilter">
+                <button class="filter-tab active" data-filter="all"><i class="fas fa-layer-group"></i> All <span class="count">326</span></button>
+                <button class="filter-tab" data-filter="active"><i class="fas fa-circle-check"></i> Active <span class="count">298</span></button>
+                <button class="filter-tab" data-filter="inactive"><i class="fas fa-circle-pause"></i> Inactive <span class="count">28</span></button>
+            </div>
+
+            <div class="booking-list" id="vendorList">
+                <div class="booking-item" data-status="active">
+                    <div class="booking-avatar rani"><i class="fas fa-glass-cheers"></i></div>
+                    <div class="booking-details">
+                        <h4>The Royal Palms</h4>
+                        <p>Wedding Venue · Mumbai</p>
+                        <div class="booking-meta-row">
+                            <span><i class="fas fa-star"></i> 4.9 (42 reviews)</span>
+                            <span><i class="fas fa-calendar"></i> Since 2022</span>
+                        </div>
+                    </div>
+                    <div class="booking-actions">
+                        <span class="booking-status status-active">Active</span>
+                        <div style="display:flex; gap:4px;">
+                            <button class="action-btn"><i class="fas fa-pen-to-square"></i></button>
+                            <button class="action-btn reject"><i class="fas fa-ban"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-item" data-status="active">
+                    <div class="booking-avatar teal"><i class="fas fa-camera-retro"></i></div>
+                    <div class="booking-details">
+                        <h4>StoryWeaver Studio</h4>
+                        <p>Photography · Delhi</p>
+                        <div class="booking-meta-row">
+                            <span><i class="fas fa-star"></i> 5.0 (36 reviews)</span>
+                            <span><i class="fas fa-calendar"></i> Since 2021</span>
+                        </div>
+                    </div>
+                    <div class="booking-actions">
+                        <span class="booking-status status-active">Active</span>
+                        <div style="display:flex; gap:4px;">
+                            <button class="action-btn"><i class="fas fa-pen-to-square"></i></button>
+                            <button class="action-btn reject"><i class="fas fa-ban"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-item" data-status="active">
+                    <div class="booking-avatar gold"><i class="fas fa-magic"></i></div>
+                    <div class="booking-details">
+                        <h4>Glow by Aria</h4>
+                        <p>Makeup Artist · Bangalore</p>
+                        <div class="booking-meta-row">
+                            <span><i class="fas fa-star"></i> 4.8 (28 reviews)</span>
+                            <span><i class="fas fa-calendar"></i> Since 2023</span>
+                        </div>
+                    </div>
+                    <div class="booking-actions">
+                        <span class="booking-status status-active">Active</span>
+                        <div style="display:flex; gap:4px;">
+                            <button class="action-btn"><i class="fas fa-pen-to-square"></i></button>
+                            <button class="action-btn reject"><i class="fas fa-ban"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-item" data-status="inactive">
+                    <div class="booking-avatar sky"><i class="fas fa-map-pin"></i></div>
+                    <div class="booking-details">
+                        <h4>Lakeside Garden</h4>
+                        <p>Venue · Pune</p>
+                        <div class="booking-meta-row">
+                            <span><i class="fas fa-star"></i> 4.2 (15 reviews)</span>
+                            <span><i class="fas fa-calendar"></i> Since 2020</span>
+                        </div>
+                    </div>
+                    <div class="booking-actions">
+                        <span class="booking-status status-inactive">Inactive</span>
+                        <div style="display:flex; gap:4px;">
+                            <button class="action-btn"><i class="fas fa-pen-to-square"></i></button>
+                            <button class="action-btn approve"><i class="fas fa-check"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CUSTOMERS ==================== -->
+        <section class="page-section" id="page-customers">
+            <div class="welcome-row">
+                <div>
+                    <h1><i class="fas fa-users"></i> Customers</h1>
+                    <p>Manage customer accounts</p>
+                </div>
+            </div>
+
+            <div class="mini-stat-grid">
+                <div class="mini-stat">
+                    <div class="ms-icon" style="background: var(--rani-soft); color: var(--rani);"><i class="fas fa-user-plus"></i></div>
+                    <div class="ms-info"><h5>2,840</h5><p>Total Customers</p></div>
+                </div>
+                <div class="mini-stat">
+                    <div class="ms-icon" style="background: #e6faf3; color: var(--green);"><i class="fas fa-user-check"></i></div>
+                    <div class="ms-info"><h5>1,924</h5><p>Active</p></div>
+                </div>
+                <div class="mini-stat">
+                    <div class="ms-icon" style="background: #fff8e8; color: #c9971e;"><i class="fas fa-star"></i></div>
+                    <div class="ms-info"><h5>486</h5><p>Repeat Buyers</p></div>
+                </div>
+                <div class="mini-stat">
+                    <div class="ms-icon" style="background: #e8f7fe; color: #1899d6;"><i class="fas fa-calendar"></i></div>
+                    <div class="ms-info"><h5>142</h5><p>New This Month</p></div>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h3>Recent customers</h3>
+                <a href="#" class="view-all">View all</a>
+            </div>
+
+            <div class="booking-list">
+                <div class="booking-item">
+                    <div class="booking-avatar rani"><i class="fas fa-user"></i></div>
+                    <div class="booking-details">
+                        <h4>Ananya Sharma</h4>
+                        <p>ananya.s@email.com · +91 98765 43210</p>
+                        <div class="booking-meta-row">
+                            <span><i class="fas fa-shopping-bag"></i> 6 bookings</span>
+                            <span><i class="fas fa-indian-rupee-sign"></i> ₹45,200 spent</span>
+                        </div>
+                    </div>
+                    <div class="booking-actions">
+                        <span class="booking-status status-active">Active</span>
+                        <div style="display:flex; gap:4px;">
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-item">
+                    <div class="booking-avatar teal"><i class="fas fa-user"></i></div>
+                    <div class="booking-details">
+                        <h4>Rohan Mehta</h4>
+                        <p>rohan.m@email.com · +91 87654 32109</p>
+                        <div class="booking-meta-row">
+                            <span><i class="fas fa-shopping-bag"></i> 3 bookings</span>
+                            <span><i class="fas fa-indian-rupee-sign"></i> ₹28,700 spent</span>
+                        </div>
+                    </div>
+                    <div class="booking-actions">
+                        <span class="booking-status status-active">Active</span>
+                        <div style="display:flex; gap:4px;">
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-item">
+                    <div class="booking-avatar gold"><i class="fas fa-user"></i></div>
+                    <div class="booking-details">
+                        <h4>Priya Kapoor</h4>
+                        <p>priya.k@email.com · +91 76543 21098</p>
+                        <div class="booking-meta-row">
+                            <span><i class="fas fa-shopping-bag"></i> 2 bookings</span>
+                            <span><i class="fas fa-indian-rupee-sign"></i> ₹12,400 spent</span>
+                        </div>
+                    </div>
+                    <div class="booking-actions">
+                        <span class="booking-status status-active">Active</span>
+                        <div style="display:flex; gap:4px;">
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAYMENTS ==================== -->
+        <section class="page-section" id="page-payments">
+            <div class="welcome-row">
+                <div>
+                    <h1><i class="fas fa-credit-card"></i> Payments</h1>
+                    <p>Track all transactions</p>
+                </div>
+            </div>
+
+            <div class="mini-stat-grid">
+                <div class="mini-stat">
+                    <div class="ms-icon" style="background: #e6faf3; color: var(--green);"><i class="fas fa-arrow-down"></i></div>
+                    <div class="ms-info"><h5>₹8.4L</h5><p>Total Received</p></div>
+                </div>
+                <div class="mini-stat">
+                    <div class="ms-icon" style="background: #fff8e8; color: #c9971e;"><i class="fas fa-hourglass-half"></i></div>
+                    <div class="ms-info"><h5>₹1.2L</h5><p>Pending</p></div>
+                </div>
+                <div class="mini-stat">
+                    <div class="ms-icon" style="background: #e8f7fe; color: #1899d6;"><i class="fas fa-rotate-left"></i></div>
+                    <div class="ms-info"><h5>₹18K</h5><p>Refunded</p></div>
+                </div>
+                <div class="mini-stat">
+                    <div class="ms-icon" style="background: var(--rani-soft); color: var(--rani);"><i class="fas fa-receipt"></i></div>
+                    <div class="ms-info"><h5>624</h5><p>Transactions</p></div>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h3>Recent transactions</h3>
+                <a href="#" class="view-all">View all</a>
+            </div>
+
+            <div class="booking-list">
+                <div class="booking-item">
+                    <div class="booking-avatar teal"><i class="fas fa-check"></i></div>
+                    <div class="booking-details">
+                        <h4>#TXN-8824</h4>
+                        <p>The Royal Palms · Booking advance</p>
+                        <div class="booking-meta-row">
+                            <span><i class="fas fa-user"></i> Ananya S.</span>
+                            <span><i class="fas fa-calendar"></i> Nov 28, 2026</span>
+                        </div>
+                    </div>
+                    <div class="booking-actions">
+                        <span style="font-weight:700; color: var(--green); font-size:0.9rem;">+ ₹25,000</span>
+                        <span class="booking-status status-confirmed">Paid</span>
+                    </div>
+                </div>
+
+                <div class="booking-item">
+                    <div class="booking-avatar gold"><i class="fas fa-hourglass-half"></i></div>
+                    <div class="booking-details">
+                        <h4>#TXN-8823</h4>
+                        <p>StoryWeaver Studio · Full payment</p>
+                        <div class="booking-meta-row">
+                            <span><i class="fas fa-user"></i> Rohan M.</span>
+                            <span><i class="fas fa-calendar"></i> Nov 27, 2026</span>
+                        </div>
+                    </div>
+                    <div class="booking-actions">
+                        <span style="font-weight:700; color: #c9971e; font-size:0.9rem;">₹18,500</span>
+                        <span class="booking-status status-pending">Pending</span>
+                    </div>
+                </div>
+
+                <div class="booking-item">
+                    <div class="booking-avatar teal"><i class="fas fa-check"></i></div>
+                    <div class="booking-details">
+                        <h4>#TXN-8822</h4>
+                        <p>Glow by Aria · Bridal package</p>
+                        <div class="booking-meta-row">
+                            <span><i class="fas fa-user"></i> Priya K.</span>
+                            <span><i class="fas fa-calendar"></i> Nov 26, 2026</span>
+                        </div>
+                    </div>
+                    <div class="booking-actions">
+                        <span style="font-weight:700; color: var(--green); font-size:0.9rem;">+ ₹12,000</span>
+                        <span class="booking-status status-confirmed">Paid</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ANALYTICS ==================== -->
+        <section class="page-section" id="page-analytics">
+            <div class="welcome-row">
+                <div>
+                    <h1><i class="fas fa-chart-line"></i> Analytics</h1>
+                    <p>Performance insights & trends</p>
+                </div>
+                <div class="date-badge">
+                    <i class="fas fa-calendar-day"></i>
+                    <span>Last 30 days</span>
+                </div>
+            </div>
+
+            <div class="mini-stat-grid">
+                <div class="mini-stat">
+                    <div class="ms-icon" style="background: var(--rani-soft); color: var(--rani);"><i class="fas fa-eye"></i></div>
+                    <div class="ms-info"><h5>48.2K</h5><p>Page Views</p></div>
+                </div>
+                <div class="mini-stat">
+                    <div class="ms-icon" style="background: #e6faf3; color: var(--green);"><i class="fas fa-arrow-pointer"></i></div>
+                    <div class="ms-info"><h5>12.4%</h5><p>Conversion</p></div>
+                </div>
+                <div class="mini-stat">
+                    <div class="ms-icon" style="background: #fff8e8; color: #c9971e;"><i class="fas fa-clock"></i></div>
+                    <div class="ms-info"><h5>4m 32s</h5><p>Avg. Session</p></div>
+                </div>
+                <div class="mini-stat">
+                    <div class="ms-icon" style="background: #e8f7fe; color: #1899d6;"><i class="fas fa-rotate-right"></i></div>
+                    <div class="ms-info"><h5>32.8%</h5><p>Return Rate</p></div>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Bookings by category</h3>
+                </div>
+                <div class="progress-row">
+                    <div class="pr-label"><span>Wedding Venues</span><span>42%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 42%;"></div></div>
+                </div>
+                <div class="progress-row">
+                    <div class="pr-label"><span>Photography</span><span>28%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 28%;"></div></div>
+                </div>
+                <div class="progress-row">
+                    <div class="pr-label"><span>Makeup Artists</span><span>18%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 18%;"></div></div>
+                </div>
+                <div class="progress-row">
+                    <div class="pr-label"><span>Catering</span><span>12%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 12%;"></div></div>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Top performing cities</h3>
+                </div>
+                <div class="vendor-row">
+                    <div class="rank-badge gold">1</div>
+                    <div class="vendor-avatar-sm" style="background: var(--rani-soft); color: var(--rani);"><i class="fas fa-city"></i></div>
+                    <div class="vendor-info-sm"><h5>Mumbai</h5><p>48 bookings</p></div>
+                    <div class="vendor-revenue">38%</div>
+                </div>
+                <div class="vendor-row">
+                    <div class="rank-badge silver">2</div>
+                    <div class="vendor-avatar-sm" style="background: #e6faf8; color: var(--teal);"><i class="fas fa-city"></i></div>
+                    <div class="vendor-info-sm"><h5>Delhi</h5><p>36 bookings</p></div>
+                    <div class="vendor-revenue">28%</div>
+                </div>
+                <div class="vendor-row">
+                    <div class="rank-badge bronze">3</div>
+                    <div class="vendor-avatar-sm" style="background: #fff8e8; color: #c9971e;"><i class="fas fa-city"></i></div>
+                    <div class="vendor-info-sm"><h5>Bangalore</h5><p>28 bookings</p></div>
+                    <div class="vendor-revenue">22%</div>
+                </div>
+                <div class="vendor-row">
+                    <div class="rank-badge">4</div>
+                    <div class="vendor-avatar-sm" style="background: #e8f7fe; color: #1899d6;"><i class="fas fa-city"></i></div>
+                    <div class="vendor-info-sm"><h5>Pune</h5><p>16 bookings</p></div>
+                    <div class="vendor-revenue">12%</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SETTINGS ==================== -->
+        <section class="page-section" id="page-settings">
+            <div class="welcome-row">
+                <div>
+                    <h1><i class="fas fa-cog"></i> Settings</h1>
+                    <p>Manage your admin preferences</p>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <h4><i class="fas fa-user-circle"></i> Profile Information</h4>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" value="Admin User" id="adminName">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" value="admin@quikbooking.com" id="adminEmail">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" value="+91 98765 43210" id="adminPhone">
+                </div>
+                <button class="btn-primary" id="saveProfileBtn"><i class="fas fa-floppy-disk"></i> Save Changes</button>
+            </div>
+
+            <div class="settings-card">
+                <h4><i class="fas fa-bell"></i> Notifications</h4>
+                <div class="toggle-row">
+                    <span>Email notifications</span>
+                    <div class="switch on" data-toggle="email"></div>
+                </div>
+                <div class="toggle-row">
+                    <span>Push notifications</span>
+                    <div class="switch on" data-toggle="push"></div>
+                </div>
+                <div class="toggle-row">
+                    <span>Booking alerts</span>
+                    <div class="switch on" data-toggle="booking"></div>
+                </div>
+                <div class="toggle-row">
+                    <span>Payment alerts</span>
+                    <div class="switch" data-toggle="payment"></div>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <h4><i class="fas fa-shield-halved"></i> Security</h4>
+                <div class="toggle-row">
+                    <span>Two-factor authentication</span>
+                    <div class="switch on" data-toggle="2fa"></div>
+                </div>
+                <div class="toggle-row">
+                    <span>Login alerts</span>
+                    <div class="switch on" data-toggle="login"></div>
+                </div>
+                <div class="form-group" style="margin-top:14px;">
+                    <label>Change Password</label>
+                    <input type="password" placeholder="Enter new password" id="newPassword">
+                </div>
+                <button class="btn-primary" id="updatePasswordBtn"><i class="fas fa-key"></i> Update Password</button>
+            </div>
+
+            <div class="settings-card">
+                <h4><i class="fas fa-palette"></i> Appearance</h4>
+                <div class="form-group">
+                    <label>Theme</label>
+                    <select id="themeSelect">
+                        <option value="rani">Rani Pink (Default)</option>
+                        <option value="coral">Coral Sunset</option>
+                        <option value="teal">Teal Fresh</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Language</label>
+                    <select id="langSelect">
+                        <option value="en">English</option>
+                        <option value="hi">हिन्दी</option>
+                        <option value="mr">मराठी</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========== BOTTOM NAV ========== -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-page="dashboard"><i class="fas fa-th-large"></i><span>Home</span></button>
+        <button class="nav-item" data-page="bookings"><i class="fas fa-calendar-check"></i><span>Bookings</span></button>
+        <button class="nav-item" data-page="vendors"><i class="fas fa-store"></i><span>Vendors</span></button>
+        <button class="nav-item" data-page="analytics"><i class="fas fa-chart-line"></i><span>Analytics</span></button>
+        <button class="nav-item" data-page="settings"><i class="fas fa-cog"></i><span>More</span></button>
+    </nav>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-circle-check"></i>
+        <span id="toastMsg">Action completed</span>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+
+            // set current date
+            const today = new Date();
+            const opts = { month: 'short', day: 'numeric', year: 'numeric' };
+            $('#currentDate').text(today.toLocaleDateString('en-US', opts));
+
+            // toast helper
+            function showToast(msg, iconClass) {
+                const $t = $('#toast');
+                $t.find('i').attr('class', (iconClass || 'fas fa-circle-check'));
+                $('#toastMsg').text(msg);
+                $t.addClass('show');
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(() => $t.removeClass('show'), 2400);
+            }
+
+            // ========== PAGE NAVIGATION ==========
+            function switchPage(page) {
+                $('.page-section').removeClass('active');
+                $('#page-' + page).addClass('active');
+
+                $('.sidebar-link').removeClass('active');
+                $('.sidebar-link[data-page="' + page + '"]').addClass('active');
+
+                $('.nav-item').removeClass('active');
+                $('.nav-item[data-page="' + page + '"]').addClass('active');
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                $('#page-' + page).find('.stat-card, .booking-item, .chart-card, .quick-action, .mini-stat, .settings-card').each(function(i) {
+                    $(this).css({ 'opacity': '0', 'transform': 'translateY(8px)' })
+                        .delay(i * 35).queue(function(next) {
+                            $(this).css({ 'opacity': '1', 'transform': 'translateY(0)' });
+                            next();
+                        });
+                });
+            }
+
+            $(document).on('click', '.sidebar-link, .nav-item', function() {
+                const page = $(this).data('page');
+                if (page) {
+                    switchPage(page);
+                    if (page !== 'dashboard') {
+                        showToast('Switched to ' + page.charAt(0).toUpperCase() + page.slice(1), 'fas fa-circle-check');
+                    }
+                }
+            });
+
+            $(document).on('click', '.view-all', function(e) {
+                e.preventDefault();
+                const target = $(this).data('target');
+                if (target) switchPage(target);
+            });
+
+            // ========== FILTER TABS ==========
+            $(document).on('click', '.filter-tab', function() {
+                const $tabs = $(this).closest('.filter-tabs');
+                $tabs.find('.filter-tab').removeClass('active');
+                $(this).addClass('active');
+
+                const filter = $(this).data('filter');
+                const $list = $tabs.nextAll('.booking-list').first();
+
+                if (filter === 'all') {
+                    $list.find('.booking-item').fadeIn(200);
+                } else {
+                    $list.find('.booking-item').each(function() {
+                        if ($(this).data('status') === filter) {
+                            $(this).fadeIn(200);
+                        } else {
+                            $(this).fadeOut(200);
+                        }
+                    });
+                }
+            });
+
+            // ========== APPROVE / REJECT ==========
+            $(document).on('click', '.action-btn.approve', function(e) {
+                e.stopPropagation();
+                const item = $(this).closest('.booking-item');
+                const wasInactive = item.data('status') === 'inactive';
+                item.find('.booking-status')
+                    .removeClass('status-pending status-inactive status-cancelled')
+                    .addClass(wasInactive ? 'status-active' : 'status-confirmed')
+                    .text(wasInactive ? 'Active' : 'Confirmed');
+                item.attr('data-status', wasInactive ? 'active' : 'confirmed');
+                item.find('.booking-actions > div').html('<button class="action-btn"><i class="fas fa-eye"></i></button>');
+                showToast('Approved successfully', 'fas fa-circle-check');
+            });
+
+            $(document).on('click', '.action-btn.reject', function(e) {
+                e.stopPropagation();
+                const item = $(this).closest('.booking-item');
+                const wasActive = item.data('status') === 'active';
+                item.find('.booking-status')
+                    .removeClass('status-pending status-active')
+                    .addClass(wasActive ? 'status-inactive' : 'status-cancelled')
+                    .text(wasActive ? 'Inactive' : 'Cancelled');
+                item.attr('data-status', wasActive ? 'inactive' : 'cancelled');
+                item.find('.booking-actions > div').html('<button class="action-btn"><i class="fas fa-eye"></i></button>');
+                showToast('Rejected', 'fas fa-circle-xmark');
+            });
+
+            // ========== QUICK ACTIONS ==========
+            $(document).on('click', '.quick-action', function() {
+                const action = $(this).data('action');
+                const map = {
+                    'add-vendor': ['Opening add vendor form...', 'fas fa-plus-circle'],
+                    'new-booking': ['Creating new booking...', 'fas fa-calendar-plus'],
+                    'payouts': ['Loading payouts...', 'fas fa-money-bill-wave'],
+                    'reports': ['Generating reports...', 'fas fa-file-invoice']
+                };
+                const conf = map[action] || ['Action triggered', 'fas fa-circle-check'];
+                showToast(conf[0], conf[1]);
+            });
+
+            $('#newBookingBtn').on('click', function() {
+                showToast('New booking form opening...', 'fas fa-calendar-plus');
+            });
+
+            $('#addVendorBtn').on('click', function() {
+                showToast('Add vendor form opening...', 'fas fa-store');
+            });
+
+            $('#notifBtn').on('click', function() {
+                showToast('You have 3 new notifications', 'fas fa-bell');
+            });
+
+            // ========== CHART ==========
+            $(document).on('mouseenter', '.bar-item', function() {
+                $('#chartTotal').text('₹' + Number($(this).data('value')).toLocaleString('en-IN'));
+            }).on('mouseleave', '.bar-item', function() {
+                $('#chartTotal').text('₹84,250');
+            });
+
+            $(document).on('click', '.bar-item', function() {
+                showToast($(this).data('label') + ': ₹' + Number($(this).data('value')).toLocaleString('en-IN'), 'fas fa-chart-simple');
+            });
+
+            // ========== BOOKING ITEM TAP ==========
+            $(document).on('click', '.booking-item', function(e) {
+                if ($(e.target).closest('.action-btn').length) return;
+                showToast('Viewing details for ' + $(this).find('h4').text(), 'fas fa-eye');
+            });
+
+            // ========== ADMIN AVATAR ==========
+            $(document).on('click', '.admin-avatar', function() {
+                showToast('Admin profile', 'fas fa-user-shield');
+            });
+
+            // ========== SETTINGS ==========
+            $(document).on('click', '.switch', function() {
+                $(this).toggleClass('on');
+                const label = $(this).data('toggle');
+                const isOn = $(this).hasClass('on');
+                showToast(label + ': ' + (isOn ? 'Enabled' : 'Disabled'), isOn ? 'fas fa-toggle-on' : 'fas fa-toggle-off');
+            });
+
+            $('#saveProfileBtn').on('click', function() {
+                showToast('Profile saved successfully', 'fas fa-circle-check');
+            });
+
+            $('#updatePasswordBtn').on('click', function() {
+                const pwd = $('#newPassword').val();
+                if (pwd.length < 6) {
+                    showToast('Password must be at least 6 characters', 'fas fa-triangle-exclamation');
+                } else {
+                    showToast('Password updated successfully', 'fas fa-lock');
+                    $('#newPassword').val('');
+                }
+            });
+
+            $('#themeSelect').on('change', function() {
+                showToast('Theme changed to ' + $(this).find('option:selected').text(), 'fas fa-palette');
+            });
+
+            $('#langSelect').on('change', function() {
+                showToast('Language set to ' + $(this).find('option:selected').text(), 'fas fa-globe');
+            });
+
+            // entrance animation
+            $('.stat-card, .booking-item, .chart-card, .quick-action, .mini-stat, .settings-card').each(function(i) {
+                $(this).css({
+                    'opacity': '0',
+                    'transform': 'translateY(8px)',
+                    'transition': 'opacity 0.35s ease, transform 0.35s ease'
+                }).delay(i * 35).queue(function(next) {
+                    $(this).css({ 'opacity': '1', 'transform': 'translateY(0)' });
+                    next();
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
